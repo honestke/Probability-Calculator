@@ -168,3 +168,24 @@ export function percentileRank(xs: readonly number[], x: number): number {
   }
   return ((below + 0.5 * equal) / xs.length) * 100;
 }
+
+/**
+ * Excel's PERCENTRANK.INC: share of values below x, interpolated between data
+ * points, on a 0 to 1 scale. Excel truncates its display to 3 digits by default.
+ */
+export function percentRankInc(xs: readonly number[], x: number): number {
+  assertNonEmpty(xs);
+  const s = sorted(xs);
+  const n = s.length;
+  const lo = s[0] as number;
+  const hi = s[n - 1] as number;
+  if (x < lo || x > hi)
+    throw new RangeError('The value must lie between the smallest and largest data values');
+  if (n === 1) return 1;
+  const below = s.filter((v) => v < x).length;
+  if (s.includes(x)) return below / (n - 1);
+  // x falls between s[below - 1] and s[below].
+  const a = s[below - 1] as number;
+  const b = s[below] as number;
+  return (below - 1 + (x - a) / (b - a)) / (n - 1);
+}
