@@ -4,6 +4,13 @@ An all-in-one statistics and probability calculator website. It has 30 calculato
 in one place, results update as you type, and every calculation runs in the browser
 with no server and no data upload.
 
+- **Live charts:** bell curves with shaded areas, rejection regions with your test
+  statistic marked, histograms with a fitted normal curve and box plot, scatter plots
+  with the regression line, and group comparisons. Hover any chart to read values.
+- **Excel & CSV import:** load a column or a whole table from `.xlsx`, `.csv` or `.tsv` files.
+- **Excel formulas:** key results show the Excel formula that reproduces them, with a
+  copy button, so any number can be checked in a spreadsheet.
+
 | Area                    | Calculators                                                                                                                                                                   |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Descriptive statistics  | Summary statistics (mean, median, mode, SD, quartiles, skewness, kurtosis…), z-score, percentile rank                                                                         |
@@ -55,7 +62,9 @@ src/
     regression.ts     correlation and least-squares regression
     probability.ts    counting rules, two-event rules, Bayes, expected value
     parse.ts          turns pasted text and spreadsheet tables into numbers
-  ui/            Shared React pieces: form fields, result table, SVG plot, formatting
+  ui/            Shared React pieces: form fields, result table, formatting, Excel formulas
+    charts/           SVG charts (curve, histogram, scatter, bars, groups) and their math
+    spreadsheet.ts    Excel and CSV reading
   calculators/   One React component per calculator, plus registry.tsx listing them all
   App.tsx        Layout, search and hash routing (#/normal, #/anova, …)
 tests/           Vitest unit tests for stats/ and UI tests for every calculator
@@ -65,10 +74,12 @@ To add a calculator, write its math in `src/stats/` with tests, then add a compo
 `src/calculators/` and an entry in `registry.tsx`. The UI smoke test picks up every
 registry entry automatically.
 
-### Accuracy
+### Accuracy and Excel
 
 Expected values in the tests come from SciPy 1.18, and most are checked to 10 or more
-decimal places. Notes on the methods:
+decimal places. `tests/excel.test.ts` checks the same results against the values Excel's
+functions return (STDEV.S, QUARTILE.INC, SKEW, KURT, PERCENTRANK.INC, NORM.DIST,
+T.TEST, CONFIDENCE.T and others). Notes on the methods:
 
 - Welch's t-test keeps the fractional Welch–Satterthwaite degrees of freedom.
 - Proportion intervals use the Wilson score method, which stays reliable near 0 and 1.
