@@ -78,3 +78,17 @@ export function histogramBins(xs: readonly number[], binCount?: number): Bin[] {
   }
   return bins;
 }
+
+/** Compact money-style tick label: 950, 12.5k, 1.2M, 3B. */
+export function compactLabel(v: number): string {
+  const abs = Math.abs(v);
+  const units: readonly [number, string][] = [
+    [1e9, 'B'],
+    [1e6, 'M'],
+    [1e3, 'k'],
+  ];
+  for (const [size, suffix] of units) {
+    if (abs >= size) return `${Number((v / size).toPrecision(3))}${suffix}`;
+  }
+  return String(Number(v.toPrecision(4)));
+}

@@ -38,3 +38,18 @@ export function attempt<T>(fn: () => T): Outcome<T> {
     return { ok: false, error: e instanceof Error ? e.message : String(e) };
   }
 }
+
+/** Money-style number: thousands separators and two decimals. */
+export function fmtMoney(x: number): string {
+  if (!Number.isFinite(x)) return fmt(x);
+  const s = Math.abs(x).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return x < 0 ? `−${s}` : s;
+}
+
+/** Parses a percentage typed as e.g. "8" or "8%" into a rate (0.08). */
+export function pct(value: string, label: string): number {
+  return num(value.replace('%', ''), label) / 100;
+}

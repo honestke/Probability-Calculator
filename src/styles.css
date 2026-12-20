@@ -32,6 +32,8 @@
   --cat-3: #00a37f;
   --cat-4: #e2621f;
   --cat-5: #d23f7d;
+  --cat-6: #0f8a9d;
+  --cat-7: #b7791f;
 
   font-family:
     Inter,
@@ -72,6 +74,8 @@
     --cat-3: #22c59c;
     --cat-4: #f0853e;
     --cat-5: #e65f97;
+    --cat-6: #2fb3c6;
+    --cat-7: #e0a740;
   }
 }
 
@@ -237,6 +241,12 @@ h1 {
 }
 .cat-5 {
   --cat: var(--cat-5);
+}
+.cat-6 {
+  --cat: var(--cat-6);
+}
+.cat-7 {
+  --cat: var(--cat-7);
 }
 
 .cat-icon {
@@ -689,6 +699,40 @@ textarea {
   fill: var(--series-3);
 }
 
+.line-series-1,
+.line-series-2,
+.line-series-3 {
+  fill: none;
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.line-series-1 {
+  stroke: var(--series-1);
+}
+.line-series-2 {
+  stroke: var(--series-2);
+}
+.line-series-3 {
+  stroke: var(--series-3);
+}
+.area-series-1 {
+  fill: var(--series-1);
+  opacity: 0.14;
+}
+.area-series-2 {
+  fill: var(--series-2);
+  opacity: 0.14;
+}
+
+.export {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 4px 0 12px;
+}
+
 .mark-bar {
   fill: var(--series-1);
   opacity: 0.45;
@@ -1001,4 +1045,40 @@ textarea {
   .formula {
     overflow-x: auto;
   }
+}
+
+/* ---------- Schedules ---------- */
+.schedule {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 7px 12px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  text-align: left;
+}
+
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--muted);
 }

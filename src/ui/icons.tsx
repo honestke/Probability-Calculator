@@ -6,6 +6,8 @@ const PATHS: Record<Category, string> = {
   Distributions: 'M1 13c2.5 0 3-9 7-9s4.5 9 7 9',
   'Hypothesis tests': 'M2 8.5l3.5 3.5L14 3.5',
   'Estimation & regression': 'M2 13L14 3M3 9h.01M6 10h.01M8 6h.01M11 7h.01M12 4h.01',
+  Finance: 'M8 1.5v13M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5',
+  Business: 'M2 5.5h12v8H2zM5.5 5.5V3.5h5v2M2 9h12',
 };
 
 export const CATEGORY_CLASS: Record<Category, string> = {
@@ -14,6 +16,8 @@ export const CATEGORY_CLASS: Record<Category, string> = {
   Distributions: 'cat-3',
   'Hypothesis tests': 'cat-4',
   'Estimation & regression': 'cat-5',
+  Finance: 'cat-6',
+  Business: 'cat-7',
 };
 
 export function CategoryIcon({ category, size = 18 }: { category: Category; size?: number }) {
