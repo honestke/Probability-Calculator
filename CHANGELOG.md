@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-20
+
+### Added
+
+- Finance calculators: loan & mortgage with a full amortization schedule, time value of
+  money (solve for PV, FV, PMT, NPER or RATE), savings and compound interest, APR ↔ APY,
+  NPV / IRR / MIRR / payback, XNPV / XIRR for dated cash flows, depreciation (SLN, DDB, DB,
+  SYD) and bond price & yield.
+- Business calculators: break-even, margin & markup, VAT, percentage change & discounts,
+  ROI / CAGR / real return, sales forecast with trend line and moving average, EOQ &
+  reorder point, customer lifetime value and financial ratios.
+- Download schedules and forecasts as Excel (.xlsx) workbooks.
+- Line charts with a crosshair tooltip, and bar charts that show negative values.
+
 ## [1.1.0] - 2026-12-20
 
 ### Added

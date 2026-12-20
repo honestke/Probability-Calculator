@@ -22,6 +22,17 @@ import {
   TwoSampleTTestCalculator,
 } from './tests';
 import { ProportionTestCalculator, ZTestCalculator } from './ztests';
+import {
+  BreakEvenCalculator,
+  GrowthCalculator,
+  PercentageCalculator,
+  PricingCalculator,
+  VatCalculator,
+} from './business';
+import { BondCalculator, InterestRateCalculator } from './rates';
+import { DepreciationCalculator, NpvIrrCalculator, XnpvCalculator } from './investment';
+import { LoanCalculator, SavingsCalculator, TvmCalculator } from './loans';
+import { ClvCalculator, EoqCalculator, ForecastCalculator, RatiosCalculator } from './planning';
 
 export interface CalculatorEntry {
   id: string;
@@ -37,6 +48,8 @@ export const CATEGORIES = [
   'Distributions',
   'Hypothesis tests',
   'Estimation & regression',
+  'Finance',
+  'Business',
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -197,6 +210,127 @@ export const CALCULATORS: readonly CalculatorEntry[] = [
     'Estimation & regression',
     'Pearson, Spearman and least-squares line.',
     RegressionCalculator,
+  ),
+
+  entry(
+    'loan',
+    'Loan & mortgage',
+    'Finance',
+    'Monthly payment, total interest and a full amortization schedule.',
+    LoanCalculator,
+  ),
+  entry(
+    'tvm',
+    'Time value of money',
+    'Finance',
+    'Solve for PV, FV, PMT, NPER or RATE exactly as Excel does.',
+    TvmCalculator,
+  ),
+  entry(
+    'savings',
+    'Savings & compound interest',
+    'Finance',
+    'How regular deposits grow with compound interest.',
+    SavingsCalculator,
+  ),
+  entry(
+    'interest-rate',
+    'Effective & nominal rate',
+    'Finance',
+    'Convert between APR and APY (EFFECT, NOMINAL).',
+    InterestRateCalculator,
+  ),
+  entry(
+    'npv-irr',
+    'NPV, IRR & payback',
+    'Finance',
+    'Judge an investment: NPV, IRR, MIRR, payback and profitability index.',
+    NpvIrrCalculator,
+  ),
+  entry(
+    'xnpv-xirr',
+    'XNPV & XIRR (dated cash flows)',
+    'Finance',
+    'NPV and IRR for cash flows on irregular dates.',
+    XnpvCalculator,
+  ),
+  entry(
+    'depreciation',
+    'Depreciation',
+    'Finance',
+    'Straight line, declining balance and sum-of-years schedules.',
+    DepreciationCalculator,
+  ),
+  entry(
+    'bond',
+    'Bond price & yield',
+    'Finance',
+    'Price a bond from its yield, or its yield to maturity from the price.',
+    BondCalculator,
+  ),
+
+  entry(
+    'break-even',
+    'Break-even point',
+    'Business',
+    'Units and sales needed to cover costs or hit a profit target.',
+    BreakEvenCalculator,
+  ),
+  entry(
+    'pricing',
+    'Margin & markup',
+    'Business',
+    'Selling price from cost and margin or markup, and back.',
+    PricingCalculator,
+  ),
+  entry(
+    'vat',
+    'VAT & sales tax',
+    'Business',
+    'Add VAT to a price or take it out of a VAT-inclusive price.',
+    VatCalculator,
+  ),
+  entry(
+    'percentage',
+    'Percentage change & discounts',
+    'Business',
+    'Increase or decrease between two values, and stacked discounts.',
+    PercentageCalculator,
+  ),
+  entry(
+    'growth',
+    'ROI, CAGR & real return',
+    'Business',
+    'Total return, yearly growth rate and return after inflation.',
+    GrowthCalculator,
+  ),
+  entry(
+    'forecast',
+    'Sales forecast',
+    'Business',
+    'Trend line forecast and moving average from past figures.',
+    ForecastCalculator,
+  ),
+  entry(
+    'eoq',
+    'Inventory: EOQ & reorder point',
+    'Business',
+    'Best order size, orders per year and when to reorder.',
+    EoqCalculator,
+  ),
+  entry(
+    'clv',
+    'Customer lifetime value',
+    'Business',
+    'What a customer is worth over time, and LTV : CAC.',
+    ClvCalculator,
+  ),
+  entry(
+    'ratios',
+    'Financial ratios',
+    'Business',
+    'Liquidity, leverage and profitability ratios from your accounts.',
+    RatiosCalculator,
   ),
 ];
 

@@ -1,23 +1,27 @@
 # Stats Toolkit
 
-An all-in-one statistics and probability calculator website. It has 30 calculators
-in one place, results update as you type, and every calculation runs in the browser
-with no server and no data upload.
+An all-in-one statistics, probability, finance and business calculator website. It has
+47 calculators in one place, results update as you type, and every calculation runs in
+the browser with no server and no data upload.
 
 - **Live charts:** bell curves with shaded areas, rejection regions with your test
   statistic marked, histograms with a fitted normal curve and box plot, scatter plots
   with the regression line, and group comparisons. Hover any chart to read values.
 - **Excel & CSV import:** load a column or a whole table from `.xlsx`, `.csv` or `.tsv` files.
+- **Excel download:** loan schedules, savings growth, depreciation and forecasts download
+  as real `.xlsx` workbooks.
 - **Excel formulas:** key results show the Excel formula that reproduces them, with a
   copy button, so any number can be checked in a spreadsheet.
 
-| Area                    | Calculators                                                                                                                                                                   |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Descriptive statistics  | Summary statistics (mean, median, mode, SD, quartiles, skewness, kurtosis…), z-score, percentile rank                                                                         |
-| Probability             | Permutations & combinations, two-event probability (and/or/conditional), Bayes' theorem, expected value                                                                       |
-| Distributions           | Normal, Student t, chi-square, F, exponential, uniform, binomial, Poisson, geometric, hypergeometric                                                                          |
-| Hypothesis tests        | One-sample, two-sample (Welch or pooled) and paired t-tests, two-group table comparison, z-test, proportion tests, chi-square goodness of fit and independence, one-way ANOVA |
-| Estimation & regression | Confidence intervals for a mean or proportion, sample size, Pearson/Spearman correlation, linear regression                                                                   |
+| Area                    | Calculators                                                                                                                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Descriptive statistics  | Summary statistics (mean, median, mode, SD, quartiles, skewness, kurtosis…), z-score, percentile rank                                                                            |
+| Probability             | Permutations & combinations, two-event probability (and/or/conditional), Bayes' theorem, expected value                                                                          |
+| Distributions           | Normal, Student t, chi-square, F, exponential, uniform, binomial, Poisson, geometric, hypergeometric                                                                             |
+| Hypothesis tests        | One-sample, two-sample (Welch or pooled) and paired t-tests, two-group table comparison, z-test, proportion tests, chi-square goodness of fit and independence, one-way ANOVA    |
+| Estimation & regression | Confidence intervals for a mean or proportion, sample size, Pearson/Spearman correlation, linear regression                                                                      |
+| Finance                 | Loan & mortgage with amortization schedule, time value of money (PV, FV, PMT, NPER, RATE), savings, APR ↔ APY, NPV/IRR/MIRR/payback, XNPV/XIRR, depreciation, bond price & yield |
+| Business                | Break-even, margin & markup, VAT, percentage change & discounts, ROI/CAGR/real return, sales forecast, EOQ & reorder point, customer lifetime value, financial ratios            |
 
 ## Quick start
 
@@ -62,9 +66,15 @@ src/
     regression.ts     correlation and least-squares regression
     probability.ts    counting rules, two-event rules, Bayes, expected value
     parse.ts          turns pasted text and spreadsheet tables into numbers
+  finance/       Pure finance and business math, matching Excel's financial functions
+    tvm.ts            PV, FV, PMT, NPER, RATE, IPMT, PPMT, EFFECT, NOMINAL, amortization
+    cashflow.ts       NPV, IRR, MIRR, XNPV, XIRR, payback, profitability index
+    depreciation.ts   SLN, SYD, DDB, DB and depreciation schedules
+    business.ts       break-even, pricing, VAT, CAGR (RRI), EOQ, CLV, ratios, moving average
   ui/            Shared React pieces: form fields, result table, formatting, Excel formulas
     charts/           SVG charts (curve, histogram, scatter, bars, groups) and their math
     spreadsheet.ts    Excel and CSV reading
+    ExportButton.tsx  Excel (.xlsx) download
   calculators/   One React component per calculator, plus registry.tsx listing them all
   App.tsx        Layout, search and hash routing (#/normal, #/anova, …)
 tests/           Vitest unit tests for stats/ and UI tests for every calculator
@@ -85,6 +95,9 @@ T.TEST, CONFIDENCE.T and others). Notes on the methods:
 - Proportion intervals use the Wilson score method, which stays reliable near 0 and 1.
 - Quantiles use linear interpolation (Excel `QUARTILE.INC`, R type 7).
 - Skewness and kurtosis match Excel's `SKEW` and `KURT`.
+- Finance functions use Excel's sign convention (money paid out is negative) and are
+  tested against the worked examples in Excel's documentation for PMT, PV, FV, NPER,
+  RATE, IPMT, PPMT, NPV, IRR, MIRR, XNPV, XIRR, SLN, SYD, DDB and DB.
 
 ## Deployment
 

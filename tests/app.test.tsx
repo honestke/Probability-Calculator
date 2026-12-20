@@ -55,7 +55,7 @@ describe('app shell', () => {
   it('shows the home page with every calculator as a card', () => {
     render(<App />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Statistics & probability, worked out instantly',
+      'Statistics, finance & business maths, worked out instantly',
     );
     expect(document.querySelectorAll('.card').length).toBe(CALCULATORS.length);
   });

@@ -101,8 +101,8 @@ export function App() {
 
 const FEATURES = [
   ['Live charts', 'Bell curves, histograms and plots that redraw as you type'],
-  ['Excel & CSV import', 'Load a column or a whole table from a spreadsheet'],
-  ['Excel formulas', 'Every key result shows the formula to check it in Excel'],
+  ['Excel in and out', 'Import data from a spreadsheet and download schedules as .xlsx'],
+  ['Matches Excel', 'Same results as PMT, NPV, IRR, T.TEST and friends, with the formula to copy'],
   ['Private', 'All calculations run in your browser; nothing is uploaded'],
 ] as const;
 
@@ -111,10 +111,10 @@ function Home() {
     <article className="home">
       <section className="hero">
         <p className="hero-kicker">{CALCULATORS.length} free calculators</p>
-        <h1>Statistics & probability, worked out instantly</h1>
+        <h1>Statistics, finance & business maths, worked out instantly</h1>
         <p>
-          Descriptive statistics, probability, distributions, hypothesis tests and regression, with
-          charts you can read and formulas you can check.
+          Statistics, probability, hypothesis tests, loans, investments and everyday business
+          numbers, with charts you can read and Excel formulas you can check.
         </p>
         <ul className="features">
           {FEATURES.map(([title, text]) => (
