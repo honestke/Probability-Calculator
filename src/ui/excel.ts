@@ -27,7 +27,7 @@ interface PInput {
 
 /**
  * Excel formula for a test's p-value. Returns undefined for fractional degrees
- * of freedom: Excel's T.DIST functions truncate df, so they would not match.
+ * of freedom: Excel's t functions may truncate df, so they might not match.
  */
 export function pValueFormula(
   r: PInput,

@@ -19,10 +19,9 @@ import {
   GroupComparisonCalculator,
   OneSampleTTestCalculator,
   PairedTTestCalculator,
-  ProportionTestCalculator,
   TwoSampleTTestCalculator,
-  ZTestCalculator,
 } from './tests';
+import { ProportionTestCalculator, ZTestCalculator } from './ztests';
 
 export interface CalculatorEntry {
   id: string;

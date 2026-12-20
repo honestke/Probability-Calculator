@@ -3,6 +3,13 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../src/App';
 import { CALCULATORS, findCalculator, searchCalculators } from '../src/calculators/registry';
 
+/** The value cell of a row in the results table, found by its label. */
+function cell(label: string | RegExp) {
+  const table = document.querySelector('table.results') as HTMLElement;
+  const header = within(table).getByRole('rowheader', { name: label });
+  return header.nextElementSibling as HTMLElement;
+}
+
 function go(id: string) {
   act(() => {
     window.location.hash = `#/${id}`;
@@ -48,7 +55,7 @@ describe('app shell', () => {
   it('shows the home page with every calculator as a card', () => {
     render(<App />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Statistics & probability calculators',
+      'Statistics & probability, worked out instantly',
     );
     expect(document.querySelectorAll('.card').length).toBe(CALCULATORS.length);
   });
@@ -82,7 +89,7 @@ describe('calculator interactions', () => {
     go('descriptive');
     const data = screen.getByLabelText('Data');
     fireEvent.change(data, { target: { value: '1 2 3 4' } });
-    expect(screen.getByText('Mean').nextSibling).toHaveTextContent('2.5');
+    expect(cell('Mean')).toHaveTextContent('2.5');
     fireEvent.change(data, { target: { value: '1 two 3' } });
     expect(screen.getByRole('alert')).toHaveTextContent('"two" is not a number');
   });
@@ -90,21 +97,21 @@ describe('calculator interactions', () => {
   it('normal calculator gives the 97.5th percentile', () => {
     render(<App />);
     go('normal');
-    expect(screen.getByText('x with P(X ≤ x) = 0.95').nextSibling).toHaveTextContent('1.644854');
+    expect(cell('x with P(X ≤ x) = 0.95')).toHaveTextContent('1.644854');
     fireEvent.change(screen.getByLabelText('Cumulative probability (inverse)'), {
       target: { value: '0.975' },
     });
-    expect(screen.getByText('x with P(X ≤ x) = 0.975').nextSibling).toHaveTextContent('1.959964');
+    expect(cell('x with P(X ≤ x) = 0.975')).toHaveTextContent('1.959964');
     fireEvent.change(screen.getByLabelText('Upper bound (optional)'), { target: { value: '3' } });
-    expect(screen.getByText('P(1.96 ≤ X ≤ 3)')).toBeInTheDocument();
+    expect(cell('P(1.96 ≤ X ≤ 3)')).toHaveTextContent('0.023648');
   });
 
   it('binomial calculator shows exact and cumulative probabilities', () => {
     render(<App />);
     go('binomial');
-    expect(screen.getByText('P(X = 3)').nextSibling).toHaveTextContent('0.214991');
+    expect(cell('P(X = 3)')).toHaveTextContent('0.214991');
     fireEvent.change(screen.getByLabelText('Upper bound (optional)'), { target: { value: '5' } });
-    expect(screen.getByText('P(3 ≤ X ≤ 5)')).toBeInTheDocument();
+    expect(cell('P(3 ≤ X ≤ 5)')).toHaveTextContent('0.666472');
     fireEvent.change(screen.getByLabelText('Probability of success (p)'), {
       target: { value: '2' },
     });
@@ -148,17 +155,17 @@ describe('calculator interactions', () => {
     go('ci-mean');
     fireEvent.change(screen.getByLabelText('Input'), { target: { value: 'summary' } });
     fireEvent.change(screen.getByLabelText('Population σ known?'), { target: { value: 'yes' } });
-    expect(screen.getByText('Margin of error').nextSibling).toHaveTextContent('3.9199');
+    expect(cell('Margin of error')).toHaveTextContent('3.9199');
   });
 
   it('two-events and counting calculators handle optional and huge inputs', () => {
     render(<App />);
     go('two-events');
     fireEvent.change(screen.getByLabelText('P(A and B), optional'), { target: { value: '0.3' } });
-    expect(screen.getByText('P(A or B)').nextSibling).toHaveTextContent('0.6');
+    expect(cell('P(A or B)')).toHaveTextContent('0.6');
     go('counting');
     fireEvent.change(screen.getByLabelText('Total items (n)'), { target: { value: '200' } });
-    expect(screen.getByText('n!').nextSibling).toHaveTextContent('≈ 10^374.90');
+    expect(cell('n!')).toHaveTextContent('≈ 10^374.90');
   });
 
   it('goodness of fit accepts expected proportions, regression predicts', () => {
@@ -167,11 +174,11 @@ describe('calculator interactions', () => {
     fireEvent.change(screen.getByLabelText('Expected counts or proportions (optional)'), {
       target: { value: '0.2 0.2 0.3 0.3' },
     });
-    expect(screen.getByText('Test statistic (χ²)').nextSibling).toHaveTextContent('0.4');
+    expect(cell('Test statistic (χ²)')).toHaveTextContent('0.4');
     go('regression');
-    expect(screen.getByText('Predicted Y at X = 6').nextSibling).toHaveTextContent('5.8');
+    expect(cell('Predicted Y at X = 6')).toHaveTextContent('5.8');
     fireEvent.change(screen.getByLabelText('Predict Y at X ='), { target: { value: '' } });
-    expect(screen.getByText('Predicted Y at X =').nextSibling).toHaveTextContent('—');
+    expect(cell('Predicted Y at X =')).toHaveTextContent('—');
   });
 });
 

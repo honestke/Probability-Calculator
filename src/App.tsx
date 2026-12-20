@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { CATEGORIES, findCalculator, searchCalculators } from './calculators/registry';
+import { CALCULATORS, CATEGORIES, findCalculator, searchCalculators } from './calculators/registry';
+import { CATEGORY_CLASS, CategoryIcon, Logo } from './ui/icons';
 
 function readHash(): string {
   return window.location.hash.replace(/^#\/?/, '');
@@ -14,6 +15,7 @@ export function App() {
     const onHash = () => {
       setRoute(readHash());
       setMenuOpen(false);
+      window.scrollTo?.({ top: 0 });
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -29,17 +31,20 @@ export function App() {
   return (
     <div className={menuOpen || !current ? 'layout menu-open' : 'layout'}>
       <aside className="sidebar">
-        <a className="brand" href="#/">
-          Stats Toolkit
-        </a>
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? 'Hide calculators' : 'All calculators'}
-        </button>
+        <div className="sidebar-top">
+          <a className="brand" href="#/">
+            <Logo />
+            Stats Toolkit
+          </a>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? 'Hide calculators' : 'All calculators'}
+          </button>
+        </div>
         <input
           className="search"
           type="search"
@@ -54,7 +59,10 @@ export function App() {
             if (items.length === 0) return null;
             return (
               <div key={category} className="nav-group">
-                <h2>{category}</h2>
+                <h2>
+                  <CategoryIcon category={category} size={13} />
+                  {category}
+                </h2>
                 <ul>
                   {items.map((c) => (
                     <li key={c.id}>
@@ -72,10 +80,15 @@ export function App() {
       </aside>
       <main className="content">
         {current ? (
-          <article key={current.id}>
-            <p className="eyebrow">{current.category}</p>
-            <h1>{current.title}</h1>
-            <p className="lede">{current.description}</p>
+          <article key={current.id} className="calculator">
+            <header className="page-head">
+              <a className={`chip ${CATEGORY_CLASS[current.category]}`} href="#/">
+                <CategoryIcon category={current.category} size={14} />
+                {current.category}
+              </a>
+              <h1>{current.title}</h1>
+              <p className="lede">{current.description}</p>
+            </header>
             <current.Component />
           </article>
         ) : (
@@ -86,27 +99,45 @@ export function App() {
   );
 }
 
+const FEATURES = [
+  ['Live charts', 'Bell curves, histograms and plots that redraw as you type'],
+  ['Excel & CSV import', 'Load a column or a whole table from a spreadsheet'],
+  ['Excel formulas', 'Every key result shows the formula to check it in Excel'],
+  ['Private', 'All calculations run in your browser; nothing is uploaded'],
+] as const;
+
 function Home() {
-  const all = searchCalculators('');
   return (
-    <article>
-      <h1>Statistics & probability calculators</h1>
-      <p className="lede">
-        {all.length} free calculators in one place. Results update as you type, and every
-        calculation runs in your browser.
-      </p>
+    <article className="home">
+      <section className="hero">
+        <p className="hero-kicker">{CALCULATORS.length} free calculators</p>
+        <h1>Statistics & probability, worked out instantly</h1>
+        <p>
+          Descriptive statistics, probability, distributions, hypothesis tests and regression, with
+          charts you can read and formulas you can check.
+        </p>
+        <ul className="features">
+          {FEATURES.map(([title, text]) => (
+            <li key={title}>
+              <strong>{title}</strong>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
       {CATEGORIES.map((category) => (
         <section key={category} className="home-group">
-          <h2>{category}</h2>
+          <h2>
+            <CategoryIcon category={category} />
+            {category}
+          </h2>
           <div className="cards">
-            {all
-              .filter((c) => c.category === category)
-              .map((c) => (
-                <a key={c.id} className="card" href={`#/${c.id}`}>
-                  <strong>{c.title}</strong>
-                  <span>{c.description}</span>
-                </a>
-              ))}
+            {CALCULATORS.filter((c) => c.category === category).map((c) => (
+              <a key={c.id} className={`card ${CATEGORY_CLASS[category]}`} href={`#/${c.id}`}>
+                <strong>{c.title}</strong>
+                <span>{c.description}</span>
+              </a>
+            ))}
           </div>
         </section>
       ))}
