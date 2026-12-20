@@ -299,6 +299,10 @@ textarea {
   font-size: 0.9rem;
 }
 
+.menu-toggle {
+  display: none;
+}
+
 .empty {
   color: var(--muted);
 }
@@ -317,5 +321,26 @@ textarea {
 
   .content {
     padding: 20px 16px 48px;
+  }
+
+  .brand {
+    display: inline-block;
+    margin-right: 12px;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+    font: inherit;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+  }
+
+  .layout:not(.menu-open) .search,
+  .layout:not(.menu-open) nav {
+    display: none;
   }
 }

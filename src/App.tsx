@@ -8,9 +8,13 @@ function readHash(): string {
 export function App() {
   const [route, setRoute] = useState(readHash);
   const [query, setQuery] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onHash = () => setRoute(readHash());
+    const onHash = () => {
+      setRoute(readHash());
+      setMenuOpen(false);
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
@@ -23,11 +27,19 @@ export function App() {
   }, [current]);
 
   return (
-    <div className="layout">
+    <div className={menuOpen || !current ? 'layout menu-open' : 'layout'}>
       <aside className="sidebar">
         <a className="brand" href="#/">
           Stats Toolkit
         </a>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? 'Hide calculators' : 'All calculators'}
+        </button>
         <input
           className="search"
           type="search"

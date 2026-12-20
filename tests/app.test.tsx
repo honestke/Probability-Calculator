@@ -174,3 +174,22 @@ describe('calculator interactions', () => {
     expect(screen.getByText('Predicted Y at X =').nextSibling).toHaveTextContent('—');
   });
 });
+
+describe('mobile menu', () => {
+  it('toggles open and closes after navigating', () => {
+    render(<App />);
+    go('bayes');
+    const toggle = screen.getByRole('button', { name: 'All calculators' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggle);
+    expect(screen.getByRole('button', { name: 'Hide calculators' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    go('anova');
+    expect(screen.getByRole('button', { name: 'All calculators' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+  });
+});
