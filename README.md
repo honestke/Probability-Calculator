@@ -79,7 +79,7 @@ decimal places. Notes on the methods:
 
 The site is fully static. Pushing to `main` runs `.github/workflows/deploy.yml`, which
 tests, builds and pushes `dist/` to the `gh-pages` branch, which GitHub Pages serves at
-https://honestke.github.io/probability-calculator/. The Docker image serves the same build with nginx.
+https://honestke.github.io/Probability-Calculator/. The Docker image serves the same build with nginx.
 
 ## History
 
